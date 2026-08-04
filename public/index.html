@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>Scene Expander</title>
+    <title>Zoom Out</title>
     <link rel="stylesheet" href="/styles.css" />
     <link
       rel="icon"
@@ -14,10 +14,9 @@
   <body>
     <main class="stage">
       <header class="masthead">
-        <h1>Scene Expander</h1>
+        <h1>Zoom Out</h1>
         <p>
-          Upload an image, and it gets re-framed as part of a wider scene. Runs on your machine —
-          the picture goes to the Venice API and nowhere else, and is never written to disk.
+          Upload an image, then I will zoom it out. Nothing is stored, your data is private.
         </p>
       </header>
 
@@ -42,8 +41,7 @@
           </label>
           <input id="zoom" type="range" min="1.25" max="4" step="0.25" value="2" />
           <p class="hint">
-            How much room to open up around the original. Larger values invent more of the scene, so
-            the model has more freedom and the original occupies less of the frame.
+            How much room to open up around the original. Larger values invent more of the scene.
           </p>
         </div>
 
@@ -52,15 +50,14 @@
           <textarea
             id="scene"
             rows="3"
-            placeholder="e.g. a cluttered artist's studio with north-facing windows, late afternoon light"
+            placeholder="e.g. If you have an idea where it should be, enter it but otherwise i'll just make it up"
           ></textarea>
           <p class="hint">
-            Leave blank and the model infers the surroundings from the image itself. Describing the
-            setting gives you far more control over the result.
+            
           </p>
         </div>
 
-        <details class="advanced">
+        <details class="advanced hidden">
           <summary>Advanced options</summary>
           <div class="grid">
             <div class="field">
@@ -81,7 +78,7 @@
             </div>
           </div>
           <label class="check">
-            <input id="safeMode" type="checkbox" checked />
+            <input id="safeMode" type="checkbox" />
             <span>Safe mode (Venice content filter)</span>
           </label>
         </details>
@@ -102,8 +99,7 @@
           <button type="button" id="reset" class="secondary">Start over</button>
         </div>
         <p class="hint">
-          “Zoom out again” feeds this result back in as the new source, which is the reliable way to
-          reach a genuinely wide shot — a few modest steps beat one large one.
+          
         </p>
       </section>
     </main>
