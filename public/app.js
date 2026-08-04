@@ -228,14 +228,7 @@ function buildPrompt(scene) {
     ? `The wider setting is: ${scene}.`
     : 'Infer the wider setting from the sharp central region itself.';
 
-  return [
-    'Zoom out to reveal the full scene.',
-    'The sharp, in-focus rectangle in the centre is the reference. Preserve it exactly — same subject, same composition, same colours, same lighting. Do not redraw, retouch, crop or restyle any part of it.',
-    'Replace the blurred area surrounding it with a photorealistic continuation of the same scene: extend the floor, walls, background, furniture and light sources outward so the entire frame reads as a single photograph taken from further back.',
-    setting,
-    'Keep perspective, focal length, depth of field, film grain and white balance consistent across the whole frame.',
-    'The result must be one seamless photograph. Do not draw a border, frame, vignette, edge or any visible transition around the central region.',
-  ].join(' ');
+  return 'Zoom out to reveal the full scene. Show the entire person, full body visible from head to feet. Show the complete surroundings, the environment around them. Maintain the same lighting, style, and photographic quality. Keep the persons clothing and pose exactly as they appear in the original.';
 }
 
 // ---------------------------------------------------------------- request
