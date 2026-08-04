@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Scene Expander</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>"
+    />
+  </head>
+  <body>
+    <main class="stage">
+      <header class="masthead">
+        <h1>Scene Expander</h1>
+        <p>
+          Upload an image, and it gets re-framed as part of a wider scene. Runs on your machine —
+          the picture goes to the Venice API and nowhere else, and is never written to disk.
+        </p>
+      </header>
+
+      <form id="form" class="card" autocomplete="off">
+        <div class="field">
+          <label class="label" for="file">Source image</label>
+          <div id="drop" class="dropzone" tabindex="0" role="button" aria-controls="file">
+            <input id="file" type="file" accept="image/*" hidden />
+            <div id="dropEmpty" class="dropzone-empty">
+              <span class="dropzone-icon" aria-hidden="true">↑</span>
+              <span class="dropzone-title">Choose an image or drop one here</span>
+              <span class="hint">PNG, JPEG or WebP · up to 25MB</span>
+            </div>
+            <img id="preview" class="preview" alt="Selected image preview" hidden />
+          </div>
+          <button type="button" id="clear" class="linkbtn" hidden>Remove image</button>
+        </div>
+
+        <div class="field">
+          <label class="label" for="zoom">
+            How far out <span id="zoomValue" class="tag">2.0×</span>
+          </label>
+          <input id="zoom" type="range" min="1.25" max="4" step="0.25" value="2" />
+          <p class="hint">
+            How much room to open up around the original. Larger values invent more of the scene, so
+            the model has more freedom and the original occupies less of the frame.
+          </p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="scene">What surrounds it <span class="optional">optional</span></label>
+          <textarea
+            id="scene"
+            rows="3"
+            placeholder="e.g. a cluttered artist's studio with north-facing windows, late afternoon light"
+          ></textarea>
+          <p class="hint">
+            Leave blank and the model infers the surroundings from the image itself. Describing the
+            setting gives you far more control over the result.
+          </p>
+        </div>
+
+        <details class="advanced">
+          <summary>Advanced options</summary>
+          <div class="grid">
+            <div class="field">
+              <label class="label" for="model">Model</label>
+              <select id="model"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="aspect">Output shape</label>
+              <select id="aspect"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="resolution">Resolution</label>
+              <select id="resolution"></select>
+            </div>
+            <div class="field">
+              <label class="label" for="format">File format</label>
+              <select id="format"></select>
+            </div>
+          </div>
+          <label class="check">
+            <input id="safeMode" type="checkbox" checked />
+            <span>Safe mode (Venice content filter)</span>
+          </label>
+        </details>
+
+        <button type="submit" id="submit" class="primary" disabled>Zoom out</button>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </form>
+
+      <section id="resultCard" class="card result" hidden>
+        <div class="result-head">
+          <h2>Result</h2>
+          <span id="resultMeta" class="tag"></span>
+        </div>
+        <img id="result" class="result-image" alt="Expanded scene" />
+        <div class="actions">
+          <a id="download" class="primary" download="expanded-scene.png">Download</a>
+          <button type="button" id="again" class="secondary">Zoom out again</button>
+          <button type="button" id="reset" class="secondary">Start over</button>
+        </div>
+        <p class="hint">
+          “Zoom out again” feeds this result back in as the new source, which is the reliable way to
+          reach a genuinely wide shot — a few modest steps beat one large one.
+        </p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
