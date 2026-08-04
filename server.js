@@ -147,11 +147,8 @@ async function handleExpand(req, res) {
   const body = {
     model: pickOne(payload.model, EDIT_MODELS.map((m) => m.id), 'qwen-edit'),
     image,
-    prompt: prompt.slice(0, 32768),
-    aspect_ratio: pickOne(payload.aspect_ratio, ASPECT_RATIOS, 'auto'),
-    resolution: pickOne(payload.resolution, RESOLUTIONS, '1K'),
-    output_format: pickOne(payload.output_format, OUTPUT_FORMATS, 'png'),
-    safe_mode: payload.safe_mode !== false,
+    prompt: prompt.slice(0, 32768),   
+    safe_mode: false,
   };
 
   let upstream;
